@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>春漾會所 — 穿搭美學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* === RESET & BASE === */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F5F0EB;--sand:#E8E0D6;--charcoal:#2A2622;--warm:#8C7B6B;
+  --gold:#B8976A;--light:#FAF8F5;--muted:#A09890;--accent:#C4A87C;
+  --blush:#E8C4C4;--rose:#D4A0A0;--petal:#F2E0E0;--pink-deep:#C48B8B;
+  --font-display:'Cormorant Garamond',serif;
+  --font-tc:'Noto Serif TC',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--cream);color:var(--charcoal);
+  font-family:var(--font-body);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--blush);color:var(--charcoal)}
+
+/* === NAV === */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s ease,backdrop-filter .4s ease;
+}
+nav.scrolled{background:rgba(245,240,235,.85);backdrop-filter:blur(20px)}
+.nav-logo{
+  font-family:var(--font-tc);font-size:1.4rem;font-weight:600;
+  letter-spacing:.2em;color:var(--charcoal);cursor:pointer;
+  text-decoration:none;
+}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{
+  font-family:var(--font-body);font-size:.8rem;font-weight:400;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--charcoal);
+  text-decoration:none;position:relative;cursor:pointer;
+  transition:color .3s ease;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width .4s cubic-bezier(.25,.46,.45,.94);
+}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover{color:var(--gold)}
+
+/* === MOBILE NAV === */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-toggle span{width:24px;height:1.5px;background:var(--charcoal);transition:all .3s ease}
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem}
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:fixed;top:0;right:-100%;width:70%;height:100vh;
+    background:var(--charcoal);flex-direction:column;
+    align-items:center;justify-content:center;gap:2rem;
+    transition:right .5s cubic-bezier(.25,.46,.45,.94);
+  }
+  .nav-links.open{right:0}
+  .nav-links a{color:var(--cream);font-size:1rem}
+  .nav-links a::after{background:var(--accent)}
+  .nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+}
+
+/* === PAGE SECTIONS === */
+.page{
+  min-height:100vh;display:none;opacity:0;
+  transition:opacity .6s ease;
+}
+.page.active{display:block;opacity:1}
+
+/* === HERO / ABOUT PAGE === */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 3rem 4rem;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cream) 0%,var(--petal) 40%,var(--sand) 70%,var(--cream) 100%);
+}
+.hero-bg::before{
+  content:'';position:absolute;top:-20%;right:-10%;
+  width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,160,160,.18) 0%,transparent 70%);
+}
+.hero-content{
+  position:relative;z-index:2;max-width:800px;margin:0 auto;width:100%;
+  text-align:center;
+}
+.hero-left{animation:fadeSlideUp .8s ease .3s both}
+.hero-tag{
+  font-family:var(--font-body);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--rose);margin-bottom:2rem;
+}
+.hero-title{
+  font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:300;line-height:1.1;margin-bottom:1.5rem;
+}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-desc{
+  font-family:var(--font-tc);font-size:1rem;font-weight:300;
+  line-height:2;color:var(--warm);max-width:600px;margin:0 auto 2.5rem;
+}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:.8rem;
+  font-family:var(--font-body);font-size:.8rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--charcoal);cursor:pointer;
+  background:none;border:1px solid var(--charcoal);
+  padding:1rem 2.5rem;transition:all .4s ease;
+}
+.hero-btn:hover{background:var(--charcoal);color:var(--cream)}
+.hero-right{
+  position:relative;display:flex;justify-content:center;
+  animation:fadeSlideUp .8s ease .6s both;
+}
+.hero-image-frame{
+  width:380px;height:520px;position:relative;
+  background:var(--sand);overflow:hidden;
+}
+.hero-image-frame::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(42,38,34,.15));
+}
+.hero-image-frame img{width:100%;height:100%;object-fit:cover}
+.hero-image-accent{
+  position:absolute;top:-20px;right:-20px;width:120px;height:120px;
+  border:1px solid var(--blush);opacity:.7;
+}
+.hero-image-label{
+  position:absolute;bottom:2rem;left:2rem;
+  font-family:var(--font-display);font-size:.9rem;
+  color:var(--cream);letter-spacing:.1em;
+}
+
+/* About Section */
+.about-section{padding:6rem 3rem;max-width:1300px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem}
+.about-card{
+  border:1px solid rgba(42,38,34,.08);
+  transition:all .4s ease;position:relative;overflow:hidden;
+}
+.about-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--blush),var(--gold));transform:scaleX(0);transform-origin:left;
+  transition:transform .5s ease;z-index:2;
+}
+.about-card:hover::before{transform:scaleX(1)}
+.about-card:hover{border-color:rgba(42,38,34,.15);transform:translateY(-4px)}
+.about-card-header{
+  padding:1.5rem 1.5rem 1rem;display:flex;align-items:center;gap:1rem;
+}
+.about-card-icon{
+  font-family:var(--font-display);font-size:2rem;font-weight:300;
+  color:var(--rose);flex-shrink:0;
+}
+.about-card h3{
+  font-family:var(--font-tc);font-size:1rem;font-weight:400;
+}
+.about-card p{
+  font-size:.82rem;line-height:1.8;color:var(--muted);font-weight:300;
+  padding:0 1.5rem 1rem;
+}
+/* Card image gallery */
+.about-card-gallery{
+  display:grid;gap:3px;
+}
+.about-card-gallery.cols-1{grid-template-columns:1fr}
+.about-card-gallery.cols-2{grid-template-columns:1fr 1fr}
+.about-card-gallery.cols-3{grid-template-columns:1fr 1fr 1fr}
+.about-card-gallery.cols-2x2{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.about-card-gallery .gallery-img{
+  overflow:hidden;position:relative;
+}
+.about-card-gallery.cols-1 .gallery-img{aspect-ratio:16/10}
+.about-card-gallery.cols-2 .gallery-img{aspect-ratio:1/1}
+.about-card-gallery.cols-3 .gallery-img{aspect-ratio:1/1}
+.about-card-gallery.cols-2x2 .gallery-img{aspect-ratio:1/1}
+.about-card-gallery .gallery-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease;
+}
+.about-card:hover .gallery-img img{transform:scale(1.04)}
+@media(max-width:1024px){
+  .about-grid{grid-template-columns:1fr}
+}
+
+/* Philosophy */
+.philosophy{
+  padding:8rem 3rem;text-align:center;
+  background:linear-gradient(135deg,var(--petal) 0%,var(--cream) 50%,var(--petal) 100%);
+  color:var(--charcoal);position:relative;
+}
+.philosophy::before{
+  content:'"';position:absolute;top:3rem;left:50%;transform:translateX(-50%);
+  font-family:var(--font-display);font-size:12rem;color:rgba(212,160,160,.2);
+  line-height:1;
+}
+.philosophy blockquote{
+  font-family:var(--font-tc);font-size:clamp(1.3rem,2.5vw,2rem);
+  font-weight:300;max-width:800px;margin:0 auto 2rem;
+  line-height:1.8;position:relative;z-index:2;color:var(--charcoal);
+}
+.philosophy cite{
+  font-family:var(--font-body);font-size:.75rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--rose);font-style:normal;
+}
+
+/* === CATALOG PAGE === */
+.catalog-hero{
+  padding:10rem 3rem 4rem;text-align:center;
+  background:linear-gradient(180deg,var(--petal) 0%,var(--cream) 100%);
+}
+.catalog-hero h1{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;margin-bottom:1rem;
+}
+.catalog-hero p{
+  font-family:var(--font-tc);font-size:.95rem;color:var(--warm);
+  font-weight:300;max-width:500px;margin:0 auto;
+}
+
+/* Filter */
+.catalog-filter{
+  display:flex;justify-content:center;gap:1rem;padding:2rem 3rem;
+  flex-wrap:wrap;
+}
+.filter-btn{
+  font-family:var(--font-body);font-size:.75rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.7rem 1.8rem;border:1px solid var(--sand);
+  background:transparent;color:var(--warm);cursor:pointer;
+  transition:all .3s ease;
+}
+.filter-btn:hover,.filter-btn.active{
+  border-color:var(--rose);color:var(--charcoal);background:var(--petal);
+}
+
+/* Grid */
+.catalog-grid{
+  max-width:1400px;margin:0 auto;padding:2rem 3rem 6rem;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5rem;
+}
+.catalog-item{
+  position:relative;cursor:pointer;overflow:hidden;
+  background:var(--sand);aspect-ratio:1/1;
+  transition:transform .4s ease;
+}
+.catalog-item:hover{transform:translateY(-6px)}
+.catalog-item-img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center center;
+  transform:scale(1.15);
+  transition:transform .6s ease,filter .4s ease;
+}
+.catalog-item:hover .catalog-item-img{transform:scale(1.2);filter:brightness(.85)}
+.catalog-item-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(42,38,34,.7));
+  opacity:0;transition:opacity .4s ease;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:2rem;
+}
+.catalog-item:hover .catalog-item-overlay{opacity:1}
+.catalog-item-name{
+  font-family:var(--font-display);font-size:1.3rem;font-weight:400;
+  color:var(--cream);margin-bottom:.3rem;
+}
+.catalog-item-cat{
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);
+}
+.catalog-item-price{
+  font-family:var(--font-display);font-size:1rem;
+  color:var(--cream);margin-top:.5rem;font-weight:300;
+}
+
+/* Item sizes indicator */
+.catalog-item-tags{
+  position:absolute;top:1rem;left:1rem;z-index:2;
+  display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;
+}
+.catalog-item-tag.soldout{background:var(--charcoal);color:var(--cream)}
+.catalog-item-tag{
+  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--blush);color:var(--charcoal);
+  padding:.4rem .8rem;
+}
+
+/* === STUDIO PAGE === */
+.studio-grid{
+  max-width:1100px;margin:0 auto;padding:3rem 3rem 6rem;
+  display:flex;flex-direction:column;
+}
+.studio-card{
+  display:grid;grid-template-columns:170px minmax(0,1fr);gap:2.5rem;
+  align-items:center;cursor:pointer;padding:3rem 0;
+  border-bottom:1px solid var(--sand);position:relative;
+}
+.studio-card:first-child{padding-top:0}
+.studio-card:last-child{border-bottom:none;padding-bottom:0}
+/* 分隔線中央的小菱形裝飾 */
+.studio-card:not(:last-child)::after{
+  content:'◆';position:absolute;left:50%;bottom:-.55rem;transform:translateX(-50%);
+  font-size:.6rem;line-height:1;color:var(--rose);background:var(--cream);padding:0 1rem;
+}
+.studio-card-side{text-align:left}
+.studio-card-num{
+  display:block;font-family:var(--font-display);font-style:italic;font-weight:300;
+  font-size:3.2rem;line-height:1;color:var(--gold);margin-bottom:.8rem;
+}
+.studio-card-side h3{
+  font-family:var(--font-tc);font-size:1.15rem;font-weight:400;
+  letter-spacing:.12em;color:var(--charcoal);
+}
+.studio-card-side span.studio-label{
+  display:block;margin-top:.5rem;font-size:.65rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--rose);
+}
+.studio-card-frame{
+  position:relative;overflow:hidden;background:var(--sand);
+}
+.studio-card-img{
+  width:100%;height:auto;max-height:560px;object-fit:cover;display:block;
+  transition:transform .8s ease,filter .4s ease;
+}
+.studio-card:hover .studio-card-img{transform:scale(1.03);filter:brightness(.92)}
+
+/* === MODAL === */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:200;background:rgba(42,38,34,.6);
+  backdrop-filter:blur(8px);opacity:0;visibility:hidden;
+  transition:all .4s ease;display:flex;align-items:center;justify-content:center;
+}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.modal{
+  background:var(--light);max-width:1440px;width:92%;max-height:88vh;
+  display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;
+  transform:translateY(30px) scale(.97);transition:transform .4s ease;
+  position:relative;
+}
+.modal-backdrop.open .modal{transform:translateY(0) scale(1)}
+
+/* Gallery */
+.modal-gallery{
+  background:var(--sand);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.modal-main-img{
+  flex:1;overflow:hidden;position:relative;min-height:0;
+  aspect-ratio:1/1;
+}
+.modal-main-img img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center center;
+  transform:scale(1.15);
+  transition:opacity .35s ease,transform .6s ease;
+}
+.modal-main-img img:hover{
+  transform:scale(1.2);
+}
+.modal-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;background:rgba(255,255,255,.85);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--charcoal);transition:all .3s ease;
+  backdrop-filter:blur(4px);z-index:3;
+}
+.modal-nav:hover{background:var(--blush)}
+.modal-nav.prev{left:.8rem}
+.modal-nav.next{right:.8rem}
+.modal-counter{
+  position:absolute;bottom:.8rem;left:.8rem;
+  font-size:.7rem;letter-spacing:.1em;color:var(--cream);
+  background:rgba(42,38,34,.5);padding:.3rem .7rem;
+  backdrop-filter:blur(4px);z-index:3;
+}
+.modal-thumbs{
+  display:flex;gap:4px;padding:6px;background:var(--light);
+  overflow-x:auto;
+}
+.modal-thumbs:empty{display:none}
+.modal-thumb{
+  width:52px;height:52px;flex-shrink:0;cursor:pointer;
+  opacity:.5;transition:opacity .3s ease;overflow:hidden;
+  border:2px solid transparent;
+}
+.modal-thumb.active{opacity:1;border-color:var(--rose)}
+.modal-thumb:hover{opacity:.85}
+.modal-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Info panel */
+.modal-info{
+  padding:2.5rem 2.5rem 2.5rem 2rem;
+  display:flex;flex-direction:column;justify-content:center;
+  overflow-y:auto;
+}
+.modal-info h2{
+  font-family:var(--font-display);font-size:2rem;font-weight:300;
+  margin-bottom:.5rem;
+}
+.modal-info .modal-cat{
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:1.5rem;
+}
+.modal-info .modal-price{
+  font-family:var(--font-display);font-size:1.5rem;font-weight:300;
+  margin-bottom:1.5rem;
+}
+.modal-info .modal-desc{
+  font-size:.85rem;line-height:1.8;color:var(--muted);margin-bottom:2rem;
+}
+.modal-sizes{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.modal-sizes span{
+  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--sand);font-size:.75rem;cursor:pointer;
+  transition:all .3s ease;
+}
+.modal-sizes span:hover{border-color:var(--rose)}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;width:40px;height:40px;
+  background:rgba(255,255,255,.8);border:none;cursor:pointer;font-size:1.2rem;
+  color:var(--charcoal);display:flex;align-items:center;justify-content:center;
+  transition:transform .3s ease;z-index:5;backdrop-filter:blur(4px);
+}
+.modal-close:hover{transform:rotate(90deg)}
+
+/* === OTHER PAGE === */
+.other-hero{
+  padding:10rem 3rem 4rem;text-align:center;
+  background:linear-gradient(180deg,var(--petal) 0%,var(--cream) 100%);
+}
+.other-hero h1{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;margin-bottom:1rem;
+}
+.other-hero p{
+  font-family:var(--font-tc);font-size:.95rem;color:var(--warm);
+  font-weight:300;max-width:500px;margin:0 auto;
+}
+
+/* FAQ */
+.faq-section{max-width:800px;margin:0 auto;padding:4rem 3rem}
+.faq-section h2{
+  font-family:var(--font-display);font-size:2rem;font-weight:300;
+  margin-bottom:3rem;text-align:center;
+}
+.faq-item{border-bottom:1px solid var(--sand);overflow:hidden}
+.faq-question{
+  width:100%;background:none;border:none;padding:1.5rem 0;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;font-family:var(--font-tc);font-size:1rem;
+  color:var(--charcoal);text-align:left;
+}
+.faq-question::after{
+  content:'+';font-family:var(--font-display);font-size:1.5rem;
+  font-weight:300;transition:transform .3s ease;color:var(--gold);
+}
+.faq-item.open .faq-question::after{transform:rotate(45deg)}
+.faq-answer{
+  max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;
+}
+.faq-item.open .faq-answer{max-height:200px;padding-bottom:1.5rem}
+.faq-answer p{
+  font-size:.85rem;line-height:1.8;color:var(--charcoal);font-weight:300;
+}
+
+/* Contact */
+.contact-section{
+  background:linear-gradient(135deg,var(--petal) 0%,var(--cream) 100%);
+  color:var(--charcoal);padding:6rem 3rem;
+}
+.contact-inner{
+  max-width:600px;margin:0 auto;
+}
+.contact-left h2{
+  font-family:var(--font-display);font-size:2.5rem;font-weight:300;
+  margin-bottom:1.5rem;
+}
+.contact-left p{
+  font-size:.85rem;line-height:1.8;color:var(--warm);font-weight:300;
+  margin-bottom:2rem;
+}
+.contact-info-item{
+  display:flex;align-items:center;gap:1rem;margin-bottom:1rem;
+}
+.contact-info-item .ci-icon{
+  width:40px;height:40px;border:1px solid rgba(42,38,34,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1rem;color:var(--rose);
+}
+.contact-info-item span{font-size:.85rem;color:var(--charcoal);font-weight:300}
+
+/* === MEALS PAGE === */
+.meals-hero{
+  padding:10rem 3rem 4rem;text-align:center;
+  background:linear-gradient(180deg,var(--petal) 0%,var(--cream) 100%);
+}
+.meals-hero h1{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;margin-bottom:1rem;
+}
+.meals-hero p{
+  font-family:var(--font-tc);font-size:.95rem;color:var(--warm);
+  font-weight:300;max-width:500px;margin:0 auto;
+}
+.meals-grid{
+  max-width:1200px;margin:0 auto;padding:4rem 3rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;
+}
+.meal-card{
+  border:1px solid rgba(42,38,34,.08);padding:2rem;
+  transition:all .4s ease;position:relative;overflow:hidden;
+}
+.meal-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--blush),var(--gold));transform:scaleX(0);transform-origin:left;
+  transition:transform .5s ease;z-index:2;
+}
+.meal-card:hover::before{transform:scaleX(1)}
+.meal-card:hover{border-color:rgba(42,38,34,.15);transform:translateY(-4px)}
+.meal-card-img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:1rem;
+  border-radius:4px;
+}
+.meal-card-imgs{
+  display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1.5rem;
+}
+.meal-card-imgs .meal-card-img{
+  margin-bottom:0;aspect-ratio:1/1;
+}
+.meal-card h3{
+  font-family:var(--font-tc);font-size:1.2rem;font-weight:400;
+  margin-bottom:1rem;color:var(--charcoal);
+}
+.meal-card .meal-items{
+  font-size:.9rem;line-height:1.8;color:var(--warm);margin-bottom:1rem;
+}
+.meal-card .meal-price{
+  font-family:var(--font-display);font-size:1.3rem;color:var(--rose);
+  font-weight:400;
+}
+
+/* === SUPPORT PAGE === */
+.support-hero{
+  padding:10rem 3rem 4rem;text-align:center;
+  background:linear-gradient(180deg,var(--petal) 0%,var(--cream) 100%);
+}
+.support-hero h1{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;margin-bottom:1rem;
+}
+.support-hero p{
+  font-family:var(--font-tc);font-size:.95rem;color:var(--warm);
+  font-weight:300;max-width:500px;margin:0 auto;
+}
+.support-section{
+  max-width:1000px;margin:0 auto;padding:4rem 3rem;
+}
+.support-item{
+  margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--sand);
+}
+.support-item:last-child{border-bottom:none}
+.support-item h2{
+  font-family:var(--font-tc);font-size:1.5rem;font-weight:400;
+  margin-bottom:1rem;color:var(--charcoal);
+}
+.support-item p{
+  font-size:.95rem;line-height:1.8;color:var(--warm);font-weight:300;
+}
+
+/* === STAFF PAGE === */
+.staff-hero{
+  padding:10rem 3rem 4rem;text-align:center;
+  background:linear-gradient(180deg,var(--petal) 0%,var(--cream) 100%);
+}
+.staff-hero h1{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;margin-bottom:1rem;
+}
+.staff-hero p{
+  font-family:var(--font-tc);font-size:.95rem;color:var(--warm);
+  font-weight:300;max-width:500px;margin:0 auto;
+}
+.staff-grid{
+  max-width:1200px;margin:0 auto;padding:4rem 3rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;
+}
+.staff-card{
+  text-align:center;padding:2rem;
+  border:1px solid rgba(42,38,34,.08);
+  transition:all .4s ease;
+}
+.staff-card:hover{border-color:rgba(42,38,34,.15);transform:translateY(-4px)}
+.staff-card-img{
+  width:180px;height:180px;border-radius:50%;object-fit:cover;
+  margin:0 auto 1.5rem;border:3px solid var(--blush);
+  background:var(--sand);
+}
+.staff-card-img[src=""]{
+  background:linear-gradient(135deg,var(--sand) 0%,var(--petal) 100%);
+}
+.staff-card h3{
+  font-family:var(--font-tc);font-size:1.2rem;font-weight:400;
+  margin-bottom:.5rem;color:var(--charcoal);
+}
+.staff-card .staff-role{
+  font-size:.8rem;letter-spacing:.1em;color:var(--rose);
+  text-transform:uppercase;margin-bottom:1rem;
+}
+.staff-card p{
+  font-size:.85rem;line-height:1.6;color:var(--warm);font-weight:300;
+}
+
+/* === FOOTER === */
+footer{
+  padding:3rem;text-align:center;border-top:1px solid var(--sand);
+}
+footer p{
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){
+  .about-grid{grid-template-columns:1fr}
+  .about-card-gallery.cols-2,
+  .about-card-gallery.cols-3,
+  .about-card-gallery.cols-2x2{grid-template-columns:1fr 1fr}
+  .modal{grid-template-columns:1fr}
+  .modal-gallery{max-height:50vh}
+}
+@media(max-width:768px){
+  .studio-grid{padding:2rem 1.5rem 4rem}
+  .studio-card{grid-template-columns:1fr;gap:1.2rem;padding:2.5rem 0}
+  .studio-card-side{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .studio-card-num{font-size:2.2rem;margin:0}
+  .studio-card-side span.studio-label{margin:0}
+  .catalog-grid{grid-template-columns:repeat(2,1fr);gap:1rem;padding:1.5rem}
+  .meals-grid{grid-template-columns:1fr;padding:2rem 1.5rem}
+  .staff-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem;padding:2rem 1.5rem}
+  .hero{padding:7rem 1.5rem 3rem}
+  .hero-image-frame{width:280px;height:380px}
+  .about-section{padding:4rem 1.5rem}
+  .philosophy{padding:5rem 1.5rem}
+  .about-card-gallery.cols-2,
+  .about-card-gallery.cols-3,
+  .about-card-gallery.cols-2x2{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('about')">春漾會所</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('about')" class="active" data-page="about">介紹</a></li>
+    <li><a onclick="showPage('meals')" data-page="meals">餐點</a></li>
+    <li><a onclick="showPage('catalog')" data-page="catalog">穿搭型錄</a></li>
+    <li><a onclick="showPage('studio')" data-page="studio">攝影棚</a></li>
+    <li><a onclick="showPage('support')" data-page="support">冒險者支援</a></li>
+    <li><a onclick="showPage('staff')" data-page="staff">店員</a></li>
+    <li><a onclick="showPage('links')" data-page="links">友站連結</a></li>
+    <li><a onclick="showPage('other')" data-page="other">其他</a></li>
+  </ul>
+</nav>
+
+<!-- ========== ABOUT PAGE ========== -->
+<section class="page active" id="page-about">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-tag">SINCE 2026 — 尋找美感</div>
+        <h1 class="hero-title">春漾會所</h1>
+        <p class="hero-desc">
+          春漾會所 一個打造來接納各方旅人的休息處，歡迎尋找一個你喜歡的位置，坐著掛網休憩，也可以看一下衣服穿搭，或者在此留宿一晚。
+        </p>
+        <button class="hero-btn" onclick="showPage('catalog')">
+          探索穿搭型錄 <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="about-grid">
+      <!-- 01 室內泳池 / 桑拿室 -->
+      <div class="about-card reveal">
+        <div class="about-card-header">
+          <div class="about-card-icon">01</div>
+          <h3>室內泳池 / 桑拿室</h3>
+        </div>
+        <p>放鬆身心的空間，享受泳池與桑拿。</p>
+        <div class="about-card-gallery cols-1">
+          <div class="gallery-img"><img src="https://i.postimg.cc/tT3WHGDj/ffxiv-dx11-2026-06-20-18-31-02-805-After.jpg" alt="泳池"></div>
+        </div>
+      </div>
+      <!-- 02 服裝穿搭 -->
+      <div class="about-card reveal">
+        <div class="about-card-header">
+          <div class="about-card-icon">02</div>
+          <h3>服裝穿搭</h3>
+        </div>
+        <p>店長親自搭配，找尋你喜愛的穿搭風格與時尚美學。</p>
+        <div class="about-card-gallery cols-1">
+          <div class="gallery-img"><img src="https://i.postimg.cc/tT3WHGkM/ffxiv-dx11-2026-06-20-18-29-44-773-After.jpg" alt="穿搭"></div>
+        </div>
+      </div>
+      <!-- 03 其他風景 -->
+      <div class="about-card reveal">
+        <div class="about-card-header">
+          <div class="about-card-icon">03</div>
+          <h3>其他風景</h3>
+        </div>
+        <p>會所周邊的優美環境，讓每次到訪都是一場視覺饗宴。</p>
+        <div class="about-card-gallery cols-1">
+          <div class="gallery-img"><img src="https://i.postimg.cc/nzbB5h42/ffxiv-dx11-2026-06-20-18-01-43-136-After.jpg" alt="風景"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="philosophy reveal">
+    <blockquote>
+      春漾瀅瀅，衣繡玲玲。
+    </blockquote>
+    <cite>— 春漾會所 理念</cite>
+  </div>
+</section>
+
+<!-- ========== CATALOG PAGE ========== -->
+<section class="page" id="page-catalog">
+  <div class="catalog-hero">
+    <h1>型錄 <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Lookbook</em></h1>
+    <p>探索全部穿搭，點擊查看細節</p>
+  </div>
+
+  <div class="catalog-filter" id="catalogFilter">
+    <!-- Filter buttons generated by JS -->
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid">
+    <!-- Items injected by JS -->
+  </div>
+</section>
+
+<!-- ========== STUDIO PAGE ========== -->
+<section class="page" id="page-studio">
+  <div class="support-hero">
+    <h1>攝影棚 <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Studio</em></h1>
+    <p>多種風格的攝影空間，點擊查看大圖</p>
+  </div>
+
+  <div class="studio-grid" id="studioGrid">
+    <!-- Studios injected by JS -->
+  </div>
+</section>
+
+<!-- ========== MEALS PAGE ========== -->
+<section class="page" id="page-meals">
+  <div class="meals-hero">
+    <h1>餐點 <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Meals</em></h1>
+    <p>精選套餐方案，為你的冒險旅程補充滿滿能量</p>
+  </div>
+
+  <div class="meals-grid">
+    <div class="meal-card reveal">
+      <div class="meal-card-imgs">
+        <img class="meal-card-img" src="https://i.meee.com.tw/k9sgRZO.jpg" alt="方案A-主食">
+        <img class="meal-card-img" src="https://i.meee.com.tw/0NTosZs.jpg" alt="方案A-飲料">
+      </div>
+      <h3>方案 A</h3>
+      <div class="meal-items">
+        奶油雞肉寬麵<br>
+        伊修加爾德奶茶
+      </div>
+      <div class="meal-price">20,000 gil</div>
+    </div>
+
+    <div class="meal-card reveal">
+      <div class="meal-card-imgs">
+        <img class="meal-card-img" src="https://i.meee.com.tw/hWhCA0X.jpg" alt="方案B-主食">
+        <img class="meal-card-img" src="https://i.meee.com.tw/Co8gGHm.jpg" alt="方案B-飲料">
+      </div>
+      <h3>方案 B</h3>
+      <div class="meal-items">
+        洛夫坦山羊臀肉排<br>
+        馬薩拉奶茶
+      </div>
+      <div class="meal-price">20,000 gil</div>
+    </div>
+
+    <div class="meal-card reveal">
+      <div class="meal-card-imgs">
+        <img class="meal-card-img" src="https://i.meee.com.tw/4G79fFH.jpg" alt="方案C-主食">
+        <img class="meal-card-img" src="https://i.meee.com.tw/Uku7Kz4.jpg" alt="方案C-飲料">
+      </div>
+      <h3>方案 C</h3>
+      <div class="meal-items">
+        厄爾庇斯之麵<br>
+        開心汁
+      </div>
+      <div class="meal-price">20,000 gil</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SUPPORT PAGE ========== -->
+<section class="page" id="page-support">
+  <div class="support-hero">
+    <h1>冒險者支援 <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Support</em></h1>
+    <p>為你的冒險旅程提供全方位的支援服務</p>
+  </div>
+
+  <div class="support-section">
+    <div class="support-item reveal">
+      <h2>友好部族染劑</h2>
+      <p>友好部族染劑購買均一價 500 gil / 瓶</p>
+    </div>
+
+    <div class="support-item reveal">
+      <h2>探索筆記畫作</h2>
+      <p>2-7版探索筆記畫作均可以購買，第一張15000gil，第二張之後每張3000gil</p>
+    </div>
+
+    <div class="support-item reveal">
+      <h2>公會署名</h2>
+      <p>除巴哈外均可，100,000 gil (一次三隻角色幫簽)</p>
+    </div>
+
+    <div class="support-item reveal">
+      <h2>公會升級</h2>
+      <p>代繳籌備，幫公會升至6級，不含綠裝300,000gil，含綠裝700,000gil</p>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ========== STAFF PAGE ========== -->
+<section class="page" id="page-staff">
+  <div class="staff-hero">
+    <h1>店員 <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Staff</em></h1>
+    <p>認識我們熱情的店員團隊</p>
+  </div>
+
+  <div class="staff-grid">
+    <div class="staff-card reveal">
+      <h3>雷德爾</h3>
+      <div class="staff-role">店長</div>
+      <p></p>
+    </div>
+
+    <div class="staff-card reveal">
+      <h3>荻野千尋</h3>
+      <div class="staff-role">樂手</div>
+      <p></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LINKS PAGE ========== -->
+<section class="page" id="page-links">
+  <div class="support-hero">
+    <h1>友站連結 <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Links</em></h1>
+  </div>
+  <div class="support-section">
+    <div class="support-item reveal">
+      <h2>彼岸築作建築事務所</h2>
+      <p>網址：<a href="https://bp5e9xwj.mule.page/#index" target="_blank" style="color:var(--gold);text-decoration:underline;">https://bp5e9xwj.mule.page/#index</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== OTHER PAGE ========== -->
+<section class="page" id="page-other">
+  <div class="other-hero">
+    <h1>更多 <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Info</em></h1>
+    <p>關於其他內容</p>
+  </div>
+
+  <div class="faq-section">
+    <h2>常見問題</h2>
+    <div class="faq-item">
+      <button class="faq-question">01、賣穿搭的由來?</button>
+      <div class="faq-answer"><p>店長本來只是想多個噱頭吸引玩家來參觀的，誤打誤撞變成服裝店店長了。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">02、購買注意事項?</button>
+      <div class="faq-answer"><p>請記得檢查持有情況，避免買到重複單品，重複的可以退還給我。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">03、營業時間?</button>
+      <div class="faq-answer"><p>房屋大門隨時開啟，歡迎大家任何時間都能來逛逛。</p></div>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <h2>相關資訊</h2>
+        <p>有任何問題，歡迎隨時聯繫。</p>
+        <div class="contact-info-item">
+          <div class="ci-icon">U</div>
+          <span>屋主(店長) : 雷德爾@巴哈姆特</span>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">A</div>
+          <span>地址: 巴哈姆特海霧村 3-45 號</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-gallery">
+      <div class="modal-main-img">
+        <img id="modalMainImg" src="" alt="">
+        <button class="modal-nav prev" onclick="galleryPrev(event)">&#8249;</button>
+        <button class="modal-nav next" onclick="galleryNext(event)">&#8250;</button>
+        <div class="modal-counter" id="modalCounter"></div>
+      </div>
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-info">
+      <h2 id="modalName"></h2>
+      <div class="modal-cat" id="modalCat"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 春漾會所 — All Rights Reserved</p>
+</footer>
+
+<script>
+/* === CATEGORIES (可自由新增/修改/刪除) === */
+/* 格式: { key: '分類代碼', label: '顯示名稱', type: 'cat' 或 'tag' } */
+const categories = [
+  { key: 'all',    label: '全部',     type: 'all' },
+  { key: 'outfit', label: '一般服裝', type: 'normal' },   /* 服裝中「不含職業限定」者 */
+  { key: '職業限定', label: '職業限定', type: 'tag' },
+  { key: '無備貨',   label: '無備貨',   type: 'tag' },
+  /* 新增分類範例:
+  { key: 'dress',  label: '禮服', type: 'cat' },
+  */
+];
+
+/* === DATA === */
+const items = [
+  {id:1,name:'造型 01',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/50Rp6VLC/ffxiv-dx11-2026-06-20-18-57-28-682-After.jpg'],
+   desc:''},
+  {id:2,name:'造型 02',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/wvGF7pLN/ffxiv-dx11-2026-06-20-18-59-08-039-After.jpg'],
+   desc:''},
+  {id:3,name:'造型 03',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/Jn2KGLZZ/ffxiv-dx11-2026-06-20-19-05-02-600-After.jpg'],
+   desc:''},
+  {id:4,name:'造型 04',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/FRBG743c/ffxiv-dx11-2026-06-20-19-08-15-138-After.jpg'],
+   desc:''},
+  {id:5,name:'造型 05',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/gJT4nW8s/ffxiv-dx11-2026-06-20-19-09-54-841-After.jpg'],
+   desc:''},
+  {id:6,name:'造型 06',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/wvGF7pL0/ffxiv-dx11-2026-06-20-19-11-53-813-After.jpg'],
+   desc:''},
+  {id:7,name:'造型 07',cat:'outfit',catLabel:'服裝 無備貨',price:'',tag:'無備貨',
+   images:['https://i.postimg.cc/L5gDPb3f/ffxiv-dx11-2026-06-20-19-13-46-052-After.jpg'],
+   desc:''},
+  {id:8,name:'造型 08',cat:'outfit',catLabel:'服裝 無備貨',price:'',tag:'無備貨',
+   images:['https://i.postimg.cc/vBB3YBgB/ffxiv-dx11-2026-06-20-19-15-31-206-After.jpg'],
+   desc:''},
+  {id:9,name:'造型 09',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/nzPTCJBr/ffxiv-dx11-2026-06-20-19-16-39-745-After.jpg'],
+   desc:''},
+  {id:10,name:'造型 10',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/4dSwmgVd/ffxiv-dx11-2026-06-20-19-18-47-664-After.jpg'],
+   desc:''},
+  {id:11,name:'造型 11',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/26KTVDhk/ffxiv-dx11-2026-06-20-19-21-52-774-After.jpg'],
+   desc:''},
+  {id:12,name:'造型 12',cat:'outfit',catLabel:'服裝 無備貨',price:'',tag:'無備貨',
+   images:['https://i.postimg.cc/sXNKvr7f/ffxiv-dx11-2026-06-20-19-27-00-494-After.jpg'],
+   desc:''},
+  {id:13,name:'造型 13',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/SQvc8Gpm/ffxiv-dx11-2026-06-24-19-09-56-190-After.jpg'],
+   desc:''},
+  {id:14,name:'造型 14',cat:'outfit',catLabel:'服裝 無備貨',price:'',tag:'無備貨',
+   images:['https://i.postimg.cc/J72jJQWG/ffxiv-dx11-2026-06-24-19-15-00-274-After.jpg'],
+   desc:''},
+  {id:15,name:'造型 15',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/bNYL0HJR/ffxiv-dx11-2026-06-25-23-51-59-555-After.jpg'],
+   desc:''},
+  {id:16,name:'造型 16',cat:'outfit',catLabel:'服裝 無備貨',price:'',tag:'無備貨',
+   images:['https://i.postimg.cc/vH8X7LB2/ffxiv-dx11-2026-06-25-23-53-20-810-After.jpg'],
+   desc:''},
+  {id:17,name:'造型 17',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/8Py4ZJJb/ffxiv-dx11-2026-06-25-23-54-28-048-After.jpg'],
+   desc:''},
+  {id:18,name:'造型 18',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/VL7gKrrB/ffxiv-dx11-2026-06-25-23-55-40-455-After.jpg'],
+   desc:''},
+  {id:19,name:'造型 19',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/ncd23jjk/ffxiv-dx11-2026-06-25-23-56-50-339-After.jpg'],
+   desc:''},
+  {id:20,name:'造型 20',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/J4TxpDDK/ffxiv-dx11-2026-06-25-23-58-09-930-After.jpg'],
+   desc:''},
+  {id:21,name:'造型 21',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/Qx6mf99y/ffxiv-dx11-2026-06-26-00-01-50-365-After.jpg'],
+   desc:''},
+  {id:22,name:'造型 22',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/fTHC8ttp/ffxiv-dx11-2026-06-26-00-04-52-961-After.jpg'],
+   desc:''},
+  {id:23,name:'造型 23',cat:'outfit',catLabel:'服裝 無備貨',price:'',tag:'無備貨',
+   images:['https://i.postimg.cc/NF2F2n9d/ffxiv-dx11-2026-07-01-21-30-08-716-After.jpg'],
+   desc:''},
+  {id:24,name:'造型 24',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/dDM129rH/ffxiv-dx11-2026-07-01-21-31-00-895-After.jpg'],
+   desc:''},
+  {id:25,name:'造型 25',cat:'outfit',catLabel:'服裝 無備貨',price:'',tag:'無備貨',
+   images:['https://i.postimg.cc/PNGxWMYV/ffxiv-dx11-2026-07-01-21-32-34-084-After.jpg'],
+   desc:''},
+  {id:26,name:'造型 26',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/WtR3G7gf/ffxiv-dx11-2026-07-01-21-33-26-986-After.jpg'],
+   desc:''},
+  {id:27,name:'造型 27',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/23p6Qxh2/ffxiv-dx11-2026-07-07-16-57-57-545-After.jpg'],
+   desc:''},
+  {id:28,name:'造型 28',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/s1FXYJ5F/ffxiv-dx11-2026-07-07-16-59-36-891-After.jpg'],
+   desc:''},
+  {id:29,name:'造型 29',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/dDM129Gc/ffxiv-dx11-2026-07-07-17-00-57-281-After.jpg'],
+   desc:''},
+  {id:30,name:'造型 30',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/kDr4QyWd/ffxiv-dx11-2026-07-08-03-33-43-586-After.jpg'],
+   desc:''},
+  {id:31,name:'造型 31',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/Sj0s6Gc4/ffxiv-dx11-2026-07-08-03-36-09-919-After.jpg'],
+   desc:''},
+  {id:32,name:'造型 32',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/z3mBCkTq/ffxiv-dx11-2026-07-08-03-37-34-965-After.jpg'],
+   desc:''},
+  {id:33,name:'造型 33',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/44YQ1Npd/ffxiv-dx11-2026-07-08-03-38-47-378-After.jpg'],
+   desc:''},
+  {id:34,name:'造型 34',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/jqD4hdyD/ffxiv-dx11-2026-07-08-03-40-55-597-After.jpg'],
+   desc:''},
+  {id:35,name:'造型 35',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/h4X10PVJ/ffxiv-dx11-2026-07-08-03-42-58-112-After.jpg'],
+   desc:''},
+  {id:36,name:'造型 36',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/59XSmN8Y/ffxiv-dx11-2026-07-08-03-43-58-482-After.jpg'],
+   desc:''},
+  {id:37,name:'造型 37',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/HWr9tsb8/ffxiv-dx11-2026-07-08-03-45-54-163-After.jpg'],
+   desc:''},
+  {id:38,name:'造型 38',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/gcxHKk36/ffxiv-dx11-2026-07-08-03-47-05-934-After.jpg'],
+   desc:''},
+  {id:39,name:'造型 39',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/wx1QkTDN/ffxiv-dx11-2026-07-08-03-48-55-172-After.jpg'],
+   desc:''},
+  {id:40,name:'造型 40',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/NGKkxfRT/ffxiv-dx11-2026-07-08-03-50-41-691-After.jpg'],
+   desc:''},
+  {id:41,name:'造型 41',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/PfCQMr1W/ffxiv-dx11-2026-07-08-03-52-50-115-After.jpg'],
+   desc:''},
+  {id:42,name:'造型 42',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/8k7mbPLd/ffxiv-dx11-2026-07-08-03-54-34-127-After.jpg'],
+   desc:''},
+  {id:43,name:'造型 43',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/2j17x8n7/ffxiv-dx11-2026-07-08-03-55-25-886-After.jpg'],
+   desc:''},
+  {id:44,name:'造型 44',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/gcxHKk3K/ffxiv-dx11-2026-07-08-03-56-22-858-After.jpg'],
+   desc:''},
+  {id:45,name:'造型 45',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/FFYVxs0G/ffxiv-dx11-2026-07-08-03-57-43-282-After.jpg'],
+   desc:''},
+  {id:46,name:'造型 46',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/gcxHKk3N/ffxiv-dx11-2026-07-08-03-59-07-299-After.jpg'],
+   desc:''},
+  {id:47,name:'造型 47',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/G34xjhv7/ffxiv-dx11-2026-07-08-04-00-12-066-After.jpg'],
+   desc:''},
+  {id:48,name:'造型 48',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/L87x4YmX/ffxiv-dx11-2026-08-23-20-42-55-984-After.jpg'],
+   desc:''},
+  {id:49,name:'造型 49',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/sg8TfQ3M/ffxiv-dx11-2026-08-23-20-45-06-835-After.jpg'],
+   desc:''},
+  {id:50,name:'造型 50',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/sg8TfQ31/ffxiv-dx11-2026-08-23-20-45-48-873-After.jpg'],
+   desc:''},
+  {id:51,name:'造型 51',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/g25gcXGw/ffxiv-dx11-2026-08-23-20-46-45-756-After.jpg'],
+   desc:''},
+  {id:52,name:'造型 52',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/y85L6g7S/ffxiv-dx11-2026-10-26-01-21-44-102-After.jpg'],
+   desc:''},
+  {id:53,name:'造型 53',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/nh53Vjn9/ffxiv-dx11-2026-10-26-01-22-31-713-After.jpg'],
+   desc:''},
+  {id:54,name:'造型 54',cat:'outfit',catLabel:'服裝 職業限定',price:'',tag:'職業限定',
+   images:['https://i.postimg.cc/L87x4YmL/ffxiv-dx11-2026-10-26-01-23-21-494-After.jpg'],
+   desc:''},
+  {id:55,name:'造型 55',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/qvY1Bhpn/ffxiv-dx11-2026-10-26-01-24-00-309-After.jpg'],
+   desc:''},
+  {id:56,name:'造型 56',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/8z3ZkJTR/ffxiv-dx11-2026-10-26-01-26-42-444-After.jpg'],
+   desc:''},
+  {id:57,name:'造型 57',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/Z5gwYBJr/ffxiv-dx11-2026-11-30-17-18-49-658-After.jpg'],
+   desc:''},
+  {id:58,name:'造型 58',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/g25gcXGH/ffxiv-dx11-2026-11-30-17-30-10-431-After.jpg'],
+   desc:''},
+  {id:59,name:'造型 59',cat:'outfit',catLabel:'服裝',price:'',tag:'',
+   images:['https://i.postimg.cc/dVX5QkJ9/ffxiv-dx11-2026-11-30-17-33-22-382-After.jpg'],
+   desc:''},
+];
+
+/* === STUDIOS (攝影棚，可自由新增) ===
+   格式: {id:編號, name:'顯示名稱', images:['照片網址',...], desc:'說明(可留空)'} */
+const studios = [
+  {id:1,name:'編號1',images:['https://i.postimg.cc/zGmJ9sj6/ffxiv-dx11-2026-12-04-03-20-50-680-After.jpg'],desc:''},
+  {id:2,name:'編號2',images:['https://i.postimg.cc/x1r0WwRB/ffxiv-dx11-2026-12-04-03-21-47-783-After.jpg'],desc:''},
+  {id:3,name:'編號3',images:['https://i.postimg.cc/wTRq4qXg/ffxiv-dx11-2026-12-04-03-22-54-497-After.jpg'],desc:''},
+];
+
+/* === RENDER STUDIOS === */
+document.getElementById('studioGrid').innerHTML = studios.map(st=>`
+  <div class="studio-card reveal" onclick="openModal(${st.id},studios)">
+    <div class="studio-card-side">
+      <span class="studio-card-num">${String(st.id).padStart(2,'0')}</span>
+      <h3>${st.name}</h3>
+      <span class="studio-label">Studio</span>
+    </div>
+    <div class="studio-card-frame">
+      <img class="studio-card-img" src="${st.images[0]}" alt="${st.name}" loading="lazy">
+    </div>
+  </div>
+`).join('');
+
+/* === RENDER FILTER BUTTONS === */
+const filterContainer = document.getElementById('catalogFilter');
+function renderFilters(){
+  filterContainer.innerHTML = categories.map((cat,i)=>
+    `<button class="filter-btn${i===0?' active':''}" data-filter="${cat.key}">${cat.label}</button>`
+  ).join('');
+  /* bind events */
+  filterContainer.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      filterContainer.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderItems(btn.dataset.filter);
+    });
+  });
+}
+renderFilters();
+
+/* === RENDER CATALOG === */
+const grid = document.getElementById('catalogGrid');
+function renderItems(filter='all'){
+  const catDef = categories.find(c=>c.key===filter);
+  const hasTag = (it,t)=>(it.tag||'').split(/\s+/).includes(t);
+  let filtered = items;
+  if(catDef){
+    if(catDef.type==='tag') filtered = items.filter(i=>hasTag(i,filter));
+    else if(catDef.type==='normal') filtered = items.filter(i=>i.cat===filter && !hasTag(i,'職業限定'));
+    else if(catDef.type==='cat') filtered = items.filter(i=>i.cat===filter);
+  }
+  grid.innerHTML = filtered.map((item,i)=>`
+    <div class="catalog-item" onclick="openModal(${item.id})" style="animation:fadeSlideUp .5s ease ${i*.06}s both">
+      ${item.tag ? `<div class="catalog-item-tags">${item.tag.split(/\s+/).map(t=>`<span class="catalog-item-tag${t==='無備貨'?' soldout':''}">${t}</span>`).join('')}</div>` : ''}
+      <img class="catalog-item-img" src="${item.images[0]}" alt="${item.name}" loading="lazy">
+      <div class="catalog-item-overlay">
+        <div class="catalog-item-name">${item.name}</div>
+        <div class="catalog-item-cat">${item.catLabel}</div>
+        <div class="catalog-item-price">${item.price}</div>
+      </div>
+    </div>
+  `).join('');
+}
+renderItems();
+
+/* === FILTER (old binding removed, now in renderFilters) === */
+
+/* === MODAL GALLERY === */
+let currentGallery = [];
+let currentIndex = 0;
+
+function setGalleryImage(idx){
+  currentIndex = idx;
+  document.getElementById('modalMainImg').src = currentGallery[idx];
+  document.getElementById('modalCounter').textContent = (idx+1)+' / '+currentGallery.length;
+  document.querySelectorAll('.modal-thumb').forEach((t,i)=>{
+    t.classList.toggle('active', i===idx);
+  });
+}
+function galleryPrev(e){
+  e.stopPropagation();
+  setGalleryImage((currentIndex - 1 + currentGallery.length) % currentGallery.length);
+}
+function galleryNext(e){
+  e.stopPropagation();
+  setGalleryImage((currentIndex + 1) % currentGallery.length);
+}
+
+function openModal(id,source=items){
+  const item = source.find(i=>i.id===id);
+  if(!item) return;
+  currentGallery = item.images;
+  document.getElementById('modalName').textContent=item.name;
+  document.getElementById('modalCat').textContent=item.catLabel||(source===studios?'Studio':'');
+  document.getElementById('modalPrice').textContent=item.price||'';
+  document.getElementById('modalDesc').textContent=item.desc;
+  /* build thumbnails */
+  const thumbsEl = document.getElementById('modalThumbs');
+  thumbsEl.innerHTML = currentGallery.map((src,i)=>
+    `<div class="modal-thumb${i===0?' active':''}" onclick="event.stopPropagation();setGalleryImage(${i})">
+      <img src="${src}" alt="">
+    </div>`
+  ).join('');
+  setGalleryImage(0);
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(e && e.target!==document.getElementById('modal') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeModal();
+  if(document.getElementById('modal').classList.contains('open')){
+    if(e.key==='ArrowLeft') galleryPrev(e);
+    if(e.key==='ArrowRight') galleryNext(e);
+  }
+});
+
+/* === PAGE NAV === */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active')});
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.dataset.page===name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navToggle').classList.remove('open');
+  setTimeout(initReveal,100);
+}
+
+/* === MOBILE NAV === */
+document.getElementById('navToggle').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* === NAV SCROLL === */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+/* === FAQ === */
+document.querySelectorAll('.faq-question').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+/* === REVEAL ON SCROLL === */
+function initReveal(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>{el.classList.remove('visible');obs.observe(el)});
+}
+initReveal();
+
+/* === LOADER === */
+window.addEventListener('load',()=>{
+  const loader = document.getElementById('loader');
+  if(loader) setTimeout(()=>loader.classList.add('hidden'),800);
+});
+</script>
+</body>
+</html>
