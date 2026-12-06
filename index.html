@@ -16,7 +16,14 @@
   --font-display:'Cormorant Garamond',serif;
   --font-tc:'Noto Serif TC',serif;
   --font-body:'DM Sans',sans-serif;
+  /* 型錄照片裁切範圍：裁掉原圖外圍的黑邊與拍立得白框，只留中間的造型照
+     (上 右 下 左，相對原圖尺寸；原圖 2576x1449，保留 x:760-1820 y:129-1188) */
+  --crop:inset(8.9% 29.35% 18% 29.5%);
+  --crop-modal:inset(4.35% 24.3% 4.3% 24.3%);
 }
+.crop{object-view-box:var(--crop)}
+/* 點開的大圖：裁切範圍放寬（只去掉黑邊，保留白框），放大倍率比縮圖低、畫質較清晰 */
+.modal-main-img img.crop{object-view-box:var(--crop-modal)}
 html{scroll-behavior:smooth;font-size:16px}
 body{
   background:var(--cream);color:var(--charcoal);
@@ -258,10 +265,9 @@ nav.scrolled{background:rgba(245,240,235,.85);backdrop-filter:blur(20px)}
 .catalog-item-img{
   width:100%;height:100%;object-fit:cover;
   object-position:center center;
-  transform:scale(1.15);
   transition:transform .6s ease,filter .4s ease;
 }
-.catalog-item:hover .catalog-item-img{transform:scale(1.2);filter:brightness(.85)}
+.catalog-item:hover .catalog-item-img{transform:scale(1.04);filter:brightness(.85)}
 .catalog-item-overlay{
   position:absolute;inset:0;
   background:linear-gradient(180deg,transparent 40%,rgba(42,38,34,.7));
@@ -361,11 +367,7 @@ nav.scrolled{background:rgba(245,240,235,.85);backdrop-filter:blur(20px)}
 .modal-main-img img{
   width:100%;height:100%;object-fit:cover;
   object-position:center center;
-  transform:scale(1.15);
-  transition:opacity .35s ease,transform .6s ease;
-}
-.modal-main-img img:hover{
-  transform:scale(1.2);
+  transition:opacity .35s ease;
 }
 .modal-nav{
   position:absolute;top:50%;transform:translateY(-50%);
@@ -1208,7 +1210,7 @@ function renderItems(filter='all'){
   grid.innerHTML = filtered.map((item,i)=>`
     <div class="catalog-item" onclick="openModal(${item.id})" style="animation:fadeSlideUp .5s ease ${i*.06}s both">
       ${item.tag ? `<div class="catalog-item-tags">${item.tag.split(/\s+/).map(t=>`<span class="catalog-item-tag${t==='無備貨'?' soldout':''}">${t}</span>`).join('')}</div>` : ''}
-      <img class="catalog-item-img" src="${item.images[0]}" alt="${item.name}" loading="lazy">
+      <img class="catalog-item-img${item.crop===false?'':' crop'}" src="${item.images[0]}" alt="${item.name}" loading="lazy">
       <div class="catalog-item-overlay">
         <div class="catalog-item-name">${item.name}</div>
         <div class="catalog-item-cat">${item.catLabel}</div>
@@ -1224,10 +1226,12 @@ renderItems();
 /* === MODAL GALLERY === */
 let currentGallery = [];
 let currentIndex = 0;
+let currentCrop = false;
 
 function setGalleryImage(idx){
   currentIndex = idx;
   document.getElementById('modalMainImg').src = currentGallery[idx];
+  document.getElementById('modalMainImg').classList.toggle('crop', currentCrop);
   document.getElementById('modalCounter').textContent = (idx+1)+' / '+currentGallery.length;
   document.querySelectorAll('.modal-thumb').forEach((t,i)=>{
     t.classList.toggle('active', i===idx);
@@ -1246,6 +1250,7 @@ function openModal(id,source=items){
   const item = source.find(i=>i.id===id);
   if(!item) return;
   currentGallery = item.images;
+  currentCrop = (source===items) && item.crop!==false;
   document.getElementById('modalName').textContent=item.name;
   document.getElementById('modalCat').textContent=item.catLabel||(source===studios?'Studio':'');
   document.getElementById('modalPrice').textContent=item.price||'';
@@ -1254,7 +1259,7 @@ function openModal(id,source=items){
   const thumbsEl = document.getElementById('modalThumbs');
   thumbsEl.innerHTML = currentGallery.map((src,i)=>
     `<div class="modal-thumb${i===0?' active':''}" onclick="event.stopPropagation();setGalleryImage(${i})">
-      <img src="${src}" alt="">
+      <img${currentCrop?' class="crop"':''} src="${src}" alt="">
     </div>`
   ).join('');
   setGalleryImage(0);
